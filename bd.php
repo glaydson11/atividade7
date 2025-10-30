@@ -2,7 +2,7 @@
  $host = "localhost";
  $user = "root";
  $pass = "";
- $db = "cadastro_simples";
+ $db = "gerenciador_tarefas";
 
  $conn = mysqli_connect($host, $user, $pass, $db);
 

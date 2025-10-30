@@ -1,6 +1,7 @@
 <?php
-require "db.php";
+require "bd.php";
 
+session_start(); // Inicia a sessão para mensagens
 $sql = "SELECT id, nome, email FROM usuarios ORDER BY id DESC";
 $result = $conn->query($sql);
 
@@ -18,12 +19,21 @@ $conn->close();
 <html lang="pt-br">
 <head>
     <meta charset="utf-8">
-    <title>Lista de usuários</title>
-    <link rel="stylesheet" href="/conexao/src/css/style2.css">
-    <link rel="stylesheet" href="/conexao/src/css/popup-style.css">
+    <title>Lista de Usuários</title>
+    <link rel="stylesheet" href="style4.css">
     <link rel="icon" href="/conexao/src/favicons/icon.ico">
 </head>
 <body>
+
+    <?php if (isset($_SESSION['success_message'])): ?>
+        <p class="success-message"><?= htmlspecialchars($_SESSION['success_message']) ?></p>
+        <?php unset($_SESSION['success_message']); ?>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['error_message'])): ?>
+        <p class="error-message"><?= htmlspecialchars($_SESSION['error_message']) ?></p>
+        <?php unset($_SESSION['error_message']); ?>
+    <?php endif; ?>
 
     <h2>Usuários cadastrados</h2>
     <p><a href="form.html">Cadastrar novo</a></p>

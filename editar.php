@@ -1,20 +1,34 @@
 <?php
-require "db.php";
+session_start();
+require "bd.php";
 
 $id = (int)($_GET['id'] ?? 0);
-if ($id <= 0) { die("ID inválido."); }
+if ($id <= 0) {
+    $_SESSION['error_message'] = "ID de usuário inválido.";
+    header("Location: listar.php");
+    exit;
+}
 
 $sql = "SELECT id, nome, email FROM usuarios WHERE id = ?";
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("i", $id);
-$stmt->execute();
-$res = $stmt->get_result();
-$usuario = $res->fetch_assoc();
+if (!$stmt) {
+    $_SESSION['error_message'] = "Erro ao preparar a declaração: " . $conn->error;
+    header("Location: listar.php");
+    exit;
+}
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$res = mysqli_stmt_get_result($stmt);
+$usuario = mysqli_fetch_assoc($res);
 
-$stmt->close();
-$conn->close();
+mysqli_stmt_close($stmt);
+mysqli_close($conn);
 
-if (!$usuario) { die("Usuário não encontrado."); }
+if (!$usuario) {
+    $_SESSION['error_message'] = "Usuário não encontrado.";
+    header("Location: listar.php");
+    exit;
+}
 
 ?>
 <!doctype html>
@@ -22,7 +36,7 @@ if (!$usuario) { die("Usuário não encontrado."); }
 <head>
 <meta charset="utf-8">
 <title>Editar usuário</title>
-<link rel="stylesheet" href="/conexao/src/css/style4.css">
+<link rel="stylesheet" href="style4.css">
 <link rel="icon" href="/conexao/src/favicons/icon.ico">
 </head>
 <body>

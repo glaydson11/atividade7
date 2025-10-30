@@ -1,0 +1,199 @@
+/* Reset e Configurações Globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Fundo escuro com gradiente vermelho vindo da lateral */
+    background: linear-gradient(135deg, #1a1a1a, #333333, #8b0000);
+    background-attachment: fixed; /* Mantém o gradiente fixo durante o scroll */
+    color: #e0e0e0; /* Cor de texto principal clara */
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Containers Principais (Dashboard e Formulários) */
+.container, .form-container {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Fundo semi-transparente */
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    border: 1px solid #444;
+}
+
+.container {
+    max-width: 800px;
+}
+
+.form-container {
+    max-width: 400px;
+    margin-top: 50px;
+}
+
+/* Cabeçalho */
+header {
+    border-bottom: 1px solid #555;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1, h2 {
+    color: #ff4d4d; /* Vermelho para títulos */
+    font-size: 24px;
+}
+
+header p {
+    font-size: 14px;
+    color: #aaa;
+}
+
+header a {
+    color: #ff4d4d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Formulários */
+form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form textarea,
+form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #555;
+    background-color: #444;
+    color: #e0e0e0;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+form input:focus, form textarea:focus, form select:focus {
+    outline: none;
+    border-color: #ff4d4d;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #ff4d4d;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+    background-color: #e60000;
+    transform: scale(1.02);
+}
+
+form p {
+    text-align: center;
+    margin-top: 15px;
+    color: #ccc;
+}
+
+form p a {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+a.cancel-link {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+/* Tabela de Tarefas */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #333;
+}
+
+.task-table th, .task-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+}
+
+.task-table th {
+    background-color: #ff4d4d;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.task-table tr:nth-child(even) {
+    background-color: #444;
+}
+
+.task-table tr:hover {
+    background-color: #555;
+}
+
+.task-table td a {
+    color: #ff4d4d;
+    text-decoration: none;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* Botão "Adicionar Nova Tarefa" */
+.btn-add {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #ff4d4d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-add:hover {
+    background-color: #e60000;
+}
+
+/* Mensagem de sucesso no login */
+.success-message {
+    color: #2ecc71;
+    background-color: rgba(46, 204, 113, 0.1);
+    border: 1px solid #2ecc71;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+}
